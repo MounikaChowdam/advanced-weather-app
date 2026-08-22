@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🌦️ Advanced Weather App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated background -->
+    <div class="background">
+        <div class="sun"></div>
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="star star1"></div>
+        <div class="star star2"></div>
+        <div class="star star3"></div>
+        <div class="star star4"></div>
+    </div>
+
+
+    <div class="app">
+
+        <!-- Header -->
+
+        <header>
+
+            <div class="logo">🌦️</div>
+
+            <div>
+                <h1>Advanced Weather</h1>
+
+                <p>
+                    Real-Time Weather Information
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- Search -->
+
+        <div class="search">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="🔍 Enter city name..."
+            >
+
+            <button onclick="getWeather()">
+                Search
+            </button>
+
+        </div>
+
+
+        <div id="message"></div>
+
+
+        <!-- Weather Result -->
+
+        <div id="weatherResult" class="hidden">
+
+            <div class="location">
+
+                <h2 id="cityName">
+                    City
+                </h2>
+
+                <p id="dateTime">
+                    Date & Time
+                </p>
+
+            </div>
+
+
+            <!-- Main Weather -->
+
+            <div class="main-weather">
+
+                <div
+                    id="weatherIcon"
+                    class="weather-icon">
+
+                    ☀️
+
+                </div>
+
+
+                <div>
+
+                    <div
+                        id="temperature"
+                        class="temperature">
+
+                        --°C
+
+                    </div>
+
+                    <div
+                        id="description"
+                        class="description">
+
+                        Weather
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Information Cards -->
+
+            <div class="cards">
+
+
+                <div class="card blue">
+
+                    <span>🌡️</span>
+
+                    <p>Feels Like</p>
+
+                    <h3 id="feelsLike">
+                        --°C
+                    </h3>
+
+                </div>
+
+
+                <div class="card cyan">
+
+                    <span>💧</span>
+
+                    <p>Humidity</p>
+
+                    <h3 id="humidity">
+                        --%
+                    </h3>
+
+                </div>
+
+
+                <div class="card purple">
+
+                    <span>💨</span>
+
+                    <p>Wind Speed</p>
+
+                    <h3 id="wind">
+                        -- m/s
+                    </h3>
+
+                </div>
+
+
+                <div class="card pink">
+
+                    <span>🔵</span>
+
+                    <p>Pressure</p>
+
+                    <h3 id="pressure">
+                        -- hPa
+                    </h3>
+
+                </div>
+
+
+                <div class="card green">
+
+                    <span>👁️</span>
+
+                    <p>Visibility</p>
+
+                    <h3 id="visibility">
+                        -- km
+                    </h3>
+
+                </div>
+
+
+                <div class="card orange">
+
+                    <span>☁️</span>
+
+                    <p>Cloudiness</p>
+
+                    <h3 id="clouds">
+                        --%
+                    </h3>
+
+                </div>
+
+
+                <div class="card yellow">
+
+                    <span>🌅</span>
+
+                    <p>Sunrise</p>
+
+                    <h3 id="sunrise">
+                        --
+                    </h3>
+
+                </div>
+
+
+                <div class="card red">
+
+                    <span>🌇</span>
+
+                    <p>Sunset</p>
+
+                    <h3 id="sunset">
+                        --
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer">
+
+                🌍 Live Weather
+                <span>•</span>
+                Powered by OpenWeather
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -3,245 +3,223 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>🌦️ Advanced Weather App</title>
-
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>WeatherIQ | Weather Intelligence</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
-    <!-- Animated background -->
-    <div class="background">
-        <div class="sun"></div>
-        <div class="cloud cloud1"></div>
-        <div class="cloud cloud2"></div>
-        <div class="star star1"></div>
-        <div class="star star2"></div>
-        <div class="star star3"></div>
-        <div class="star star4"></div>
+    <div id="loader" class="loader">
+        <div class="loader-box">
+            <div class="loader-icon">🌦️</div>
+            <h1>Weather<span>IQ</span></h1>
+            <p id="loaderText">Initializing weather intelligence...</p>
+            <div class="progress"><span></span></div>
+            <small>LIVE WEATHER SYSTEM</small>
+        </div>
     </div>
 
+    <canvas id="sky"></canvas>
+    <div class="ambient ambient1"></div>
+    <div class="ambient ambient2"></div>
 
-    <div class="app">
-
-        <!-- Header -->
-
-        <header>
-
-            <div class="logo">🌦️</div>
-
-            <div>
-                <h1>Advanced Weather</h1>
-
-                <p>
-                    Real-Time Weather Information
-                </p>
+    <main class="dashboard">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-logo">🌤️</div>
+                <div>
+                    <h1>Weather<span>IQ</span></h1>
+                    <p>Weather Intelligence Dashboard</p>
+                </div>
             </div>
-
+            <div class="live"><i></i> LIVE DATA</div>
         </header>
 
-
-        <!-- Search -->
-
-        <div class="search">
-
-            <input
-                type="text"
-                id="cityInput"
-                placeholder="🔍 Enter city name..."
-            >
-
-            <button onclick="getWeather()">
-                Search
-            </button>
-
-        </div>
-
-
+        <section class="search-panel">
+            <div class="search-box">
+                <span>⌕</span>
+                <input id="cityInput" placeholder="Search city, e.g. Proddatur" autocomplete="off">
+                <button id="searchBtn" onclick="getWeather()">Search <b>→</b></button>
+            </div>
+            <button class="location-btn" onclick="getLocationWeather()" title="Use current GPS location">⌖</button>
+        </section>
         <div id="message"></div>
 
-
-        <!-- Weather Result -->
-
-        <div id="weatherResult" class="hidden">
-
-            <div class="location">
-
-                <h2 id="cityName">
-                    City
-                </h2>
-
-                <p id="dateTime">
-                    Date & Time
-                </p>
-
-            </div>
-
-
-            <!-- Main Weather -->
-
-            <div class="main-weather">
-
-                <div
-                    id="weatherIcon"
-                    class="weather-icon">
-
-                    ☀️
-
-                </div>
-
-
-                <div>
-
-                    <div
-                        id="temperature"
-                        class="temperature">
-
-                        --°C
-
+        <section id="weatherResult" class="hidden">
+            <div class="main-grid">
+                <article class="hero panel">
+                    <div class="hero-top">
+                        <div><span class="eyebrow">CURRENT CONDITIONS</span>
+                            <h2 id="cityName">City</h2>
+                            <p id="dateTime">Local time</p>
+                        </div>
+                        <span class="weather-badge">LIVE</span>
                     </div>
-
-                    <div
-                        id="description"
-                        class="description">
-
-                        Weather
-
+                    <div class="hero-weather">
+                        <div>
+                            <div id="weatherIcon" class="weather-icon">☀️</div>
+                            <p id="description">Weather</p>
+                        </div>
+                        <div class="temp-block">
+                            <h3 id="temperature">--°</h3>
+                            <p>Feels like <b id="feelsLike">--°C</b></p>
+                        </div>
                     </div>
-
-                </div>
-
+                    <div class="hero-bottom">
+                        <div><span>Humidity</span><b id="humidity">--%</b></div>
+                        <div><span>Wind</span><b id="wind">-- km/h</b></div>
+                        <div><span>UV Index</span><b id="uv">--</b></div>
+                    </div>
+                </article>
+                <article class="panel mini-panel">
+                    <div class="panel-title">
+                        <h3>Atmosphere</h3><span>◉</span>
+                    </div>
+                    <div class="atmos-row"><span>Pressure</span><b id="pressure">-- hPa</b></div>
+                    <div class="atmos-row"><span>Visibility</span><b id="visibility">-- km</b></div>
+                    <div class="atmos-row"><span>Cloud Cover</span><b id="clouds">--%</b></div>
+                    <div class="atmos-row"><span>Wind Direction</span><b><i id="windArrow" class="arrow"></i><span
+                                id="windDir">--</span></b></div>
+                    <div class="atmos-row"><span>Wind Gusts</span><b id="gusts">-- km/h</b></div>
+                </article>
             </div>
 
+            <div class="section-title">
+                <div><span class="eyebrow">WEATHER OUTLOOK</span>
+                    <h2>5-Day Forecast</h2>
+                </div><span class="section-tag">NEXT 5 DAYS</span>
+            </div>
+            <div id="forecast" class="forecast"></div>
 
-            <!-- Information Cards -->
-
-            <div class="cards">
-
-
-                <div class="card blue">
-
-                    <span>🌡️</span>
-
-                    <p>Feels Like</p>
-
-                    <h3 id="feelsLike">
-                        --°C
-                    </h3>
-
+            <div class="section-title">
+                <div><span class="eyebrow">TAP A FORECAST DAY</span>
+                    <h2 id="hlTitle">Today's Highlights</h2>
                 </div>
-
-
-                <div class="card cyan">
-
-                    <span>💧</span>
-
-                    <p>Humidity</p>
-
-                    <h3 id="humidity">
-                        --%
-                    </h3>
-
+            </div>
+            <div class="metrics">
+                <div class="metric"><span>🔻</span>
+                    <p>Min Temp</p><b id="minTemp">--</b>
                 </div>
-
-
-                <div class="card purple">
-
-                    <span>💨</span>
-
-                    <p>Wind Speed</p>
-
-                    <h3 id="wind">
-                        -- m/s
-                    </h3>
-
+                <div class="metric"><span>🔺</span>
+                    <p>Max Temp</p><b id="maxTemp">--</b>
                 </div>
-
-
-                <div class="card pink">
-
-                    <span>🔵</span>
-
-                    <p>Pressure</p>
-
-                    <h3 id="pressure">
-                        -- hPa
-                    </h3>
-
+                <div class="metric"><span>☔</span>
+                    <p>Rain Chance</p><b id="rainChance">--</b>
                 </div>
-
-
-                <div class="card green">
-
-                    <span>👁️</span>
-
-                    <p>Visibility</p>
-
-                    <h3 id="visibility">
-                        -- km
-                    </h3>
-
+                <div class="metric"><span>💧</span>
+                    <p>Rainfall</p><b id="rainfall">--</b>
                 </div>
-
-
-                <div class="card orange">
-
-                    <span>☁️</span>
-
-                    <p>Cloudiness</p>
-
-                    <h3 id="clouds">
-                        --%
-                    </h3>
-
-                </div>
-
-
-                <div class="card yellow">
-
-                    <span>🌅</span>
-
-                    <p>Sunrise</p>
-
-                    <h3 id="sunrise">
-                        --
-                    </h3>
-
-                </div>
-
-
-                <div class="card red">
-
-                    <span>🌇</span>
-
-                    <p>Sunset</p>
-
-                    <h3 id="sunset">
-                        --
-                    </h3>
-
-                </div>
-
             </div>
 
-
-            <div class="footer">
-
-                🌍 Live Weather
-                <span>•</span>
-                Powered by OpenWeather
-
+            <div class="lower-grid">
+                <article class="panel chart-panel">
+                    <div class="panel-title">
+                        <div>
+                            <h3>Temperature Trend</h3>
+                            <p>Hourly forecast · Next 24 hours</p>
+                        </div><span class="chart-tag">°C</span>
+                    </div>
+                    <canvas id="tempChart"></canvas>
+                </article>
+                <article class="panel sun-panel">
+                    <div class="panel-title">
+                        <h3>Sun Cycle</h3><span>☀</span>
+                    </div>
+                    <div class="sun-visual">🌅 <div class="sun-track"><span></span></div> 🌇</div>
+                    <div class="sun-times">
+                        <div><span>Sunrise</span><b id="sunrise">--:--</b></div>
+                        <div><span>Sunset</span><b id="sunset">--:--</b></div>
+                    </div>
+                    <div class="daylight"><span>Daylight duration</span><b id="daylight">-- hrs</b></div>
+                </article>
             </div>
 
-        </div>
+            <div class="section-title">
+                <div><span class="eyebrow">SMART LOCATION SYSTEM</span>
+                    <h2>Location Intelligence</h2>
+                </div><span class="section-tag">GPS + DISTANCE</span>
+            </div>
+            <div class="intel-grid">
+                <article class="panel intel-card"><span class="intel-icon">📍</span>
+                    <p>Current GPS Location</p>
+                    <h3 id="gpsLocation">Waiting for GPS...</h3><small id="gpsCoords">Coordinates unavailable</small>
+                </article>
+                <article class="panel intel-card"><span class="intel-icon">🧭</span>
+                    <p>Distance from GPS</p>
+                    <h3 id="distance">-- km</h3><small id="distanceInfo">Search a city to compare</small>
+                </article>
+                <article class="panel intel-card"><span class="intel-icon">🌍</span>
+                    <p>Searched Location</p>
+                    <h3 id="searchedLocation">--</h3><small id="searchedCoords">Coordinates unavailable</small>
+                </article>
+            </div>
 
-    </div>
+            <div class="section-title">
+                <div><span class="eyebrow">LOCAL WEATHER ANALYSIS</span>
+                    <h2>Weather Comparison</h2>
+                </div>
+            </div>
+            <div class="compare-grid">
+                <article class="panel compare-card">
+                    <p>📍 Your Current Location</p>
+                    <h2 id="localTemp">--°C</h2><span id="localWeather">Waiting for GPS weather</span>
+                    <div class="compare-line"><span>Humidity</span><b id="localHumidity">--%</b></div>
+                </article>
+                <article class="panel compare-card">
+                    <p>🔎 Searched City</p>
+                    <h2 id="searchTemp">--°C</h2><span id="searchWeather">Search a city</span>
+                    <div class="compare-line"><span>Humidity</span><b id="searchHumidity">--%</b></div>
+                </article>
+            </div>
+            <div class="panel difference-panel"><span>🌡️ Temperature Difference</span>
+                <h2 id="tempDifference">--°C</h2>
+                <p id="compareMessage">Search a city to compare weather conditions.</p>
+            </div>
 
+            <div class="section-title">
+                <div><span class="eyebrow">ENVIRONMENTAL MONITORING</span>
+                    <h2>Air Quality Index</h2>
+                </div><span class="section-tag">AQI</span>
+            </div>
+            <div class="panel air-panel">
+                <div class="aqi-main">
+                    <div>
+                        <p>Air Quality Index (US AQI)</p>
+                        <h2 id="aqi">--</h2><span id="aqiStatus">Loading air quality</span>
+                    </div>
+                    <div class="aqi-circle" id="aqiCircle">🌿</div>
+                </div>
+                <div class="air-metrics">
+                    <div><span>PM2.5</span><b id="pm25">-- μg/m³</b></div>
+                    <div><span>PM10</span><b id="pm10">-- μg/m³</b></div>
+                </div>
+                <div class="aqi-bar"><span id="aqiMarker"></span></div>
+                <p class="air-note" id="airAdvice">Air quality information will appear here.</p>
+            </div>
 
+            <div class="section-title">
+                <div><span class="eyebrow">WEATHER ANALYSIS</span>
+                    <h2>Smart Weather Alerts</h2>
+                </div>
+            </div>
+            <div class="panel alerts-panel">
+                <div id="alerts">
+                    <div class="alert-item">Search a location to generate weather insights.</div>
+                </div>
+            </div>
+
+            <div class="section-title history-title">
+                <div><span class="eyebrow">QUICK ACCESS</span>
+                    <h2>Recent Cities</h2>
+                </div><button onclick="clearHistory()" class="clear-btn">Clear history</button>
+            </div>
+            <div id="history" class="history"></div>
+
+            <footer><span>🌍 WeatherIQ Intelligence</span><span>Powered by <a href="https://open-meteo.com/"
+                        target="_blank" rel="noopener">Open-Meteo</a> · Weather data may be delayed</span></footer>
+        </section>
+    </main>
     <script src="script.js"></script>
-
 </body>
 
 </html>
